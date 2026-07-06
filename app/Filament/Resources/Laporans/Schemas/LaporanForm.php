@@ -17,12 +17,15 @@ class LaporanForm
                 Textarea::make('deskripsi')
                     ->required()
                     ->columnSpanFull(),
-                TextInput::make('foto'),
+                Textarea::make('foto')
+                    ->columnSpanFull(),
                 TextInput::make('status')
                     ->required()
                     ->default('proses'),
                 TextInput::make('latitude'),
                 TextInput::make('longitude'),
+                TextInput::make('user_id')
+                    ->numeric(),
             ]);
     }
 }

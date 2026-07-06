@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Laporans\Schemas;
 
+use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\ImageEntry; // 🔥 INI PENTING
 use Filament\Schemas\Schema;
 
 class LaporanInfolist
@@ -11,25 +11,35 @@ class LaporanInfolist
     public static function configure(Schema $schema): Schema
     {
         return $schema
-            ->schema([
-                TextEntry::make('nama'),
-                TextEntry::make('deskripsi'),
+            ->components([
+                TextEntry::make('nama')
+                    ->label('Nama Pelapor'),
 
-                // 🔥 INI YANG DIPERBAIKI
+                TextEntry::make('deskripsi')
+                    ->label('Deskripsi')
+                    ->columnSpanFull(),
+
                 ImageEntry::make('foto')
-                    ->disk('public')
-                    ->label('Foto'),
+                    ->label('Foto')
+                    ->disk('public'),
 
-                TextEntry::make('status'),
+                TextEntry::make('status')
+                    ->badge(),
 
                 TextEntry::make('latitude'),
+
                 TextEntry::make('longitude'),
 
                 TextEntry::make('created_at')
+                    ->label('Tanggal Dibuat')
                     ->dateTime(),
 
                 TextEntry::make('updated_at')
+                    ->label('Terakhir Diubah')
                     ->dateTime(),
+
+                TextEntry::make('user_id')
+                    ->label('User ID'),
             ]);
     }
 }

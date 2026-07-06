@@ -55,12 +55,4 @@ class LaporanResource extends Resource
             'edit' => EditLaporan::route('/{record}/edit'),
         ];
     }
-
-    /**
-     * Menyembunyikan tombol 'New Laporan' di halaman admin
-     */
-    public static function canCreate(): bool
-    {
-        return false;
-    }
 }

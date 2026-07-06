@@ -17,7 +17,6 @@
             background:#f4f6f9;
         }
 
-        /* NAVBAR */
         .navbar{
             background:#e60000;
             padding:15px 40px;
@@ -37,20 +36,17 @@
             font-weight:500;
         }
 
-        /* CONTAINER */
         .container{
             width:95%;
             margin:30px auto;
         }
 
-        /* CARD TOTAL */
         .card-total{
             background:white;
             border-radius:12px;
             padding:18px 25px;
             margin-bottom:25px;
             box-shadow:0 2px 10px rgba(0,0,0,.08);
-
             display:flex;
             justify-content:space-between;
             align-items:center;
@@ -59,16 +55,13 @@
         .card-total h2{
             font-size:16px;
             color:#666;
-            margin:0;
         }
 
         .card-total h1{
             font-size:35px;
             color:#e60000;
-            margin:0;
         }
 
-        /* TABLE */
         .table-box{
             background:white;
             border-radius:12px;
@@ -103,28 +96,25 @@
             background:#fafafa;
         }
 
-        /* CONTAINER FOTO MULTIPLE */
-        .foto-container {
-            display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
+        .foto-container{
+            display:flex;
+            gap:5px;
+            flex-wrap:wrap;
         }
 
-        /* FOTO */
         .foto{
-            width:45px;
-            height:45px;
-            border-radius:8px;
+            width:55px;
+            height:55px;
             object-fit:cover;
+            border-radius:8px;
             border:2px solid #ddd;
-            transition: transform 0.2s;
+            transition:.2s;
         }
 
-        .foto:hover {
-            transform: scale(1.1);
+        .foto:hover{
+            transform:scale(1.1);
         }
 
-        /* STATUS BADGES */
         .badge{
             padding:6px 12px;
             border-radius:20px;
@@ -137,17 +127,12 @@
             background:#f39c12;
         }
 
-        .done{
-            background:#27ae60;
-        }
-
         .selesai{
             background:#27ae60;
         }
 
-        /* ✨ Tambah styling warna badge untuk status dihentikan */
         .dihentikan{
-            background:#8a0000; /* Warna merah tua gelap agar senada dengan TelkomAkses */
+            background:#8a0000;
         }
 
         .empty{
@@ -159,84 +144,134 @@
 </head>
 <body>
 
-    <div class="navbar">
-        <h2>TelkomAkses</h2>
+<div class="navbar">
+    <h2>TelkomAkses</h2>
+
+    <div>
+        <a href="{{ url('/') }}">Home</a>
+        <a href="{{ route('lapor') }}">Lapor</a>
+        <a href="{{ route('histori.laporan') }}">Histori</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card-total">
         <div>
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ route('lapor') }}">Lapor</a>
-            <a href="{{ route('histori.laporan') }}">Histori</a>
+            <h2>Total Laporan Saya</h2>
         </div>
+
+        <h1>{{ $laporans->count() }}</h1>
     </div>
 
-    <div class="container">
-        <div class="card-total">
-            <div>
-                <h2>Total Laporan Saya</h2>
+    <div class="table-box">
+
+        @if($laporans->count())
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>Deskripsi</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach($laporans as $laporan)
+
+            <tr>
+
+                <td>{{ $loop->iteration }}</td>
+
+                <td>
+
+                    @php
+
+                        if (is_array($laporan->foto)) {
+
+                            $fotos = $laporan->foto;
+
+                        } elseif (!empty($laporan->foto)) {
+
+                            $decode = json_decode($laporan->foto, true);
+
+                            if (json_last_error() === JSON_ERROR_NONE) {
+                                $fotos = $decode;
+                            } else {
+                                $fotos = [$laporan->foto];
+                            }
+
+                        } else {
+
+                            $fotos = [];
+
+                        }
+
+                    @endphp
+
+                    @if(count($fotos))
+
+                        <div class="foto-container">
+
+                            @foreach($fotos as $foto)
+
+                                <a href="{{ asset('storage/'.$foto) }}" target="_blank">
+
+                                    <img src="{{ asset('storage/'.$foto) }}"
+                                         class="foto"
+                                         alt="Foto">
+
+                                </a>
+
+                            @endforeach
+
+                        </div>
+
+                    @else
+
+                        -
+
+                    @endif
+
+                </td>
+
+                <td>{{ $laporan->nama }}</td>
+
+                <td>{{ $laporan->deskripsi }}</td>
+
+                <td>
+                    <span class="badge {{ strtolower($laporan->status) }}">
+                        {{ $laporan->status }}
+                    </span>
+                </td>
+
+                <td>{{ $laporan->created_at->format('d M Y H:i') }}</td>
+
+            </tr>
+
+            @endforeach
+
+            </tbody>
+
+        </table>
+
+        @else
+
+            <div class="empty">
+                <h3>Belum Ada Laporan</h3>
             </div>
-            <h1>{{ $laporans->count() }}</h1>
-        </div>
 
-        <div class="table-box">
-            @if($laporans->count())
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Foto</th>
-                        <th>Nama</th>
-                        <th>Deskripsi</th>
-                        <th>Status</th>
-                        <th>Tanggal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($laporans as $laporan)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
+        @endif
 
-                        <td>
-                            @if($laporan->foto)
-                                @php
-                                    $fotos = json_decode($laporan->foto, true);
-                                @endphp
-
-                                @if(is_array($fotos) && count($fotos) > 0)
-                                    <div class="foto-container">
-                                        @foreach($fotos as $foto)
-                                            <a href="{{ asset('storage/' . $foto) }}" target="_blank">
-                                                <img src="{{ asset('storage/' . $foto) }}" class="foto" alt="Foto Gangguan">
-                                            </a>
-                                        @endforeach
-                                    </div>
-                                @else
-                                    -
-                                @endif
-                            @else
-                                -
-                            @endif
-                        </td>
-
-                        <td>{{ $laporan->nama }}</td>
-                        <td>{{ $laporan->deskripsi }}</td>
-                        <td>
-                            <span class="badge {{ strtolower($laporan->status) }}">
-                                {{ strtoupper($laporan->status) }}
-                            </span>
-                        </td>
-                        <td>
-                            {{ $laporan->created_at->format('d M Y H:i') }}
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            @else
-                <div class="empty">
-                    <h3>Belum Ada Laporan</h3>
-                </div>
-            @endif
-        </div>
     </div>
+
+</div>
 
 </body>
 </html>

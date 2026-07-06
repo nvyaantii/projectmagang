@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Jakarta', // ✨ Sudah diubah ke Waktu Indonesia Barat (WIB)
 
     /*
     |--------------------------------------------------------------------------
